@@ -5,7 +5,8 @@
 
 ## Djangoのstaticディレクトリを作成
 staticディレクトリの場所を設定  
-```mySite/settings.py
+`mySite/settings.py`  
+```
 STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
 ```
 設定した場所にstaticディレクトリを作成し、静的ファイルを配置する  
@@ -46,7 +47,8 @@ $ uwsgi --http :8000 --module mySite.wsgi
 ```
 
 ## Nginx用のパラメータファイル設定
-```uwsgi_params
+`uwsgi_params`  
+```
 uwsgi_param  QUERY_STRING       $query_string;
 uwsgi_param  REQUEST_METHOD     $request_method;
 uwsgi_param  CONTENT_TYPE       $content_type;
@@ -68,8 +70,8 @@ uwsgi_param  SERVER_NAME        $server_name;
 ## Nginxの設定
 プロジェクト直下に設定ファイルを配置  
 uWSGIとnginxのポート番号は違うものでないと、衝突してエラーになります  
-
-```mySite_nginx.conf
+`mySite_nginx.conf`  
+```
 upstream django {
     server 127.0.0.1:8001;
 }
